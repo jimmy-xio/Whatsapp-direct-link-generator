@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<title>MR JASIM | WhatsApp Link Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{color-scheme:dark}
+body{font-family:Poppins,sans-serif;color:#e2e8f0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;
+ padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))}
+.shell{width:100%;max-width:540px;display:flex;flex-direction:column;align-items:center;padding:28px 12px 24px;border-radius:20px;border:1px solid #ffffff1a;overflow:hidden;
+ background:radial-gradient(circle at 0 0,rgba(34,211,238,.18),transparent 42%),radial-gradient(circle at 100% 100%,rgba(244,63,94,.18),transparent 42%),linear-gradient(160deg,#070b14,#0f172a)}
+header,main,footer{width:100%;max-width:460px;text-align:center}
+h1{font:900 clamp(2.3rem,11vw,3.2rem)/1.15 Orbitron,sans-serif;text-transform:uppercase;background:linear-gradient(90deg,#67e8f9,#3b82f6,#f472b6,#fb7185,#67e8f9);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(103,232,249,.45));animation:flow 6s linear infinite}
+header p{font-weight:700;letter-spacing:.38em;color:#fff;font-size:.95rem;margin:4px 0 22px}
+main{position:relative;overflow:hidden;text-align:left;background:#111827e6;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.55);backdrop-filter:blur(14px);animation:rise .7s ease both}
+.mark{position:absolute;top:-18px;right:-14px;font-size:9rem;color:#25d366;opacity:.07;transform:rotate(12deg);pointer-events:none}
+h2{display:flex;align-items:center;gap:12px;font-size:1.1rem;margin-bottom:20px}
+.badge{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:13px;background:linear-gradient(135deg,#22d3ee,#2563eb);box-shadow:0 0 22px rgba(34,211,238,.6);font-size:1.5rem;color:#fff}
+label,.label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;font:400 16px Poppins,sans-serif;color:#f1f5f9;background:#0b1120;border:1px solid #ffffff1f;border-radius:12px;padding:12px 14px;outline:none;transition:border-color .25s,box-shadow .25s}
+textarea{min-height:104px;resize:vertical}
+::placeholder{color:#64748b}
+input:focus,select:focus,textarea:focus{border-color:#22d3ee;box-shadow:0 0 0 3px #22d3ee33,0 0 18px #22d3ee40}
+input.bad{border-color:#fb7185}
+#error{color:#fda4af;font-size:.8rem;margin-top:6px}
+#error:empty{display:none}
+.box{background:#0b1120;border:1px solid #ffffff14;border-radius:14px;box-shadow:inset 0 3px 12px #0008;padding:16px;min-height:118px;display:grid;place-items:center;text-align:center}
+.empty{color:#64748b;font-size:.8rem}
+.empty i{font-size:2rem;margin-bottom:8px}
+.result{display:none;width:100%}
+.ready .empty{display:none}
+.ready .result{display:block;animation:rise .45s ease both}
+.result span{display:inline-block;font-size:.72rem;font-weight:600;color:#34d399;border:1px solid #10b981;border-radius:99px;padding:2px 10px;margin-bottom:8px}
+.result a{display:block;color:#2dd4bf;word-break:break-all;font-size:.9rem;max-height:120px;overflow:auto}
+.btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:14px;border-radius:99px;border:1px solid transparent;font:700 1rem Poppins,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-2px) scale(1.02);filter:brightness(1.08)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,a:focus-visible{outline:2px solid #67e8f9;outline-offset:3px}
+.gen{margin-top:20px;color:#0f172a;background:linear-gradient(90deg,#fff,#a5f3fc,#fda4af,#fb7185,#fff);background-size:300% 100%;animation:flow 7s linear infinite;box-shadow:0 8px 24px #fb718540}
+.copy{background:#064e3b;border-color:#10b981;color:#6ee7b7;box-shadow:0 0 16px #10b98150}
+.open{background:linear-gradient(90deg,#0ea5e9,#2563eb);color:#fff;box-shadow:0 8px 22px #2563eb55}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#ffffff90;pointer-events:none;animation:ripple .6s ease-out forwards}
+footer{margin-top:22px;font-size:.85rem;font-weight:700;letter-spacing:.08em}
+footer b{color:#fb7185}
+footer strong{color:#67e8f9;text-shadow:0 0 12px #22d3ee}
+.more{display:block;width:auto;margin:12px auto 0;padding:7px 20px;background:#ffffff0d;border-color:#ffffff26;color:#cbd5e1;font-size:.8rem}
+dialog{margin:auto;width:min(90%,340px);background:#111827;color:#e2e8f0;border:1px solid #ffffff1f;border-radius:20px;padding:24px;text-align:center}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);width:max-content;max-width:90%;background:#064e3b;color:#d1fae5;border:1px solid #10b981;border-radius:99px;padding:10px 20px;font-size:.85rem;opacity:0;pointer-events:none;transition:.3s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:480px){.shell{flex:1}}
+@keyframes flow{to{background-position:300% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes ripple{to{transform:scale(22);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <h1>MR JASIM</h1>
+ <p>WHATSAPP LINK</p>
+</header>
+
+<main>
+ <i class="fa-brands fa-whatsapp mark" aria-hidden="true"></i>
+ <h2><span class="badge"><i class="fa-brands fa-whatsapp"></i></span>WhatsApp Direct Link</h2>
+ <form id="form" novalidate>
+  <label for="number">WhatsApp Number</label>
+  <input id="number" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 923001234567" aria-describedby="error">
+  <p id="error" role="alert"></p>
+
+  <label for="style">Text Style</label>
+  <select id="style">
+   <option value="normal">Normal</option>
+   <option value="bold">Bold</option>
+   <option value="italic">Italic</option>
+   <option value="bolditalic">Bold Italic</option>
+   <option value="strike">Strikethrough</option>
+   <option value="mono">Monospace</option>
+  </select>
+
+  <label for="message">Your Message</label>
+  <textarea id="message" placeholder="Assalam-o-Alaikum! Mujhe aapki services ke baare mein jaanna hai..."></textarea>
+
+  <span class="label">Generated Link</span>
+  <div class="box" id="box" aria-live="polite">
+   <div class="empty"><i class="fa-brands fa-whatsapp"></i><p>Number aur message daal kar generate karein</p><p>Link yahan show hoga</p></div>
+   <div class="result"><span><i class="fa-solid fa-circle-check"></i> Ready</span><a id="link" target="_blank" rel="noopener"></a></div>
+  </div>
+
+  <button class="btn gen" type="submit"><i class="fa-solid fa-bolt"></i>Generate Link</button>
+  <button class="btn copy" type="button" id="copy"><i class="fa-regular fa-copy"></i><span>Copy Link</span></button>
+  <button class="btn open" type="button" id="open"><i class="fa-solid fa-paper-plane"></i>Open WhatsApp</button>
+ </form>
+</main>
+
+<footer>
+ <p><b>DEVELOPED BY</b> | <strong>MR JASIM</strong></p>
+ <button class="btn more" type="button" id="more">More Tools</button>
+</footer>
+</div>
+
+<dialog id="modal">
+ <h3>More Tools</h3>
+ <p>New tools are coming soon.</p>
+ <form method="dialog"><button class="btn open">Close</button></form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const wraps = {normal:['',''], bold:['*','*'], italic:['_','_'], bolditalic:['*_','_*'], strike:['~','~'], mono:['```','```']};
+let url = '', toastTimer, copyTimer;
+
+function toast(text){
+  $('toast').textContent = text;
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2200);
+}
+
+function format(text, style){
+  const [a, b] = wraps[style];
+  text = text.trim();
+  if (!text || !a) return text;
+  if (style === 'mono') return a + text + b;
+  // WhatsApp formatting does not cross line breaks, so wrap each line
+  return text.split('\n').map(l => l.trim() ? a + l.trim() + b : '').join('\n');
+}
+
+function generate(){
+  const num = $('number').value.replace(/[\s+\-().]/g, '').replace(/^00/, '');
+  const valid = /^[1-9]\d{9,14}$/.test(num);
+  $('number').classList.toggle('bad', !valid);
+  $('error').textContent = valid ? '' : '⚠ Please enter a valid number with country code, at least 10 digits';
+  reset();
+  if (!valid) { $('number').focus(); return false; }
+  const msg = format($('message').value, $('style').value);
+  url = 'https://wa.me/' + num + (msg ? '?text=' + encodeURIComponent(msg) : '');
+  $('link').href = $('link').textContent = url;
+  void $('box').offsetWidth; // restart reveal animation
+  $('box').classList.add('ready');
+  return true;
+}
+
+function reset(){ url = ''; $('box').classList.remove('ready'); }
+
+$('form').addEventListener('submit', e => { e.preventDefault(); generate(); });
+
+// Any edit clears the old link so a stale one is never copied
+['number','message','style'].forEach(id => $(id).addEventListener('input', () => {
+  reset();
+  if (id === 'number') { $('number').classList.remove('bad'); $('error').textContent = ''; }
+}));
+
+$('copy').addEventListener('click', async () => {
+  if (!url && !generate()) return;
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch {
+    const t = document.createElement('textarea');
+    t.value = url; document.body.append(t); t.select();
+    const ok = document.execCommand('copy');
+    t.remove();
+    if (!ok) return toast('Copy nahi hua, link ko long-press karke copy karein');
+  }
+  const label = $('copy').querySelector('span');
+  label.textContent = '✓ Copied!';
+  toast('Link copy ho gaya');
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => label.textContent = 'Copy Link', 1800);
+});
+
+$('open').addEventListener('click', () => {
+  if (url || generate()) window.open(url, '_blank', 'noopener');
+});
+
+$('more').addEventListener('click', () => $('modal').showModal());
+
+document.querySelectorAll('.btn').forEach(btn => btn.addEventListener('pointerdown', e => {
+  const r = btn.getBoundingClientRect(), s = document.createElement('span');
+  s.className = 'ripple';
+  s.style.left = e.clientX - r.left + 'px';
+  s.style.top = e.clientY - r.top + 'px';
+  btn.append(s);
+  setTimeout(() => s.remove(), 600);
+}));
+</script>
+</body>
+</html>
